@@ -1,0 +1,13 @@
+{
+  "id": "red-x-dead",
+  "title": "Red X for Dead",
+  "description": "Replaces the skull used for the Dead/Defeated status with a Roll20-style red X painted across the whole token.",
+  "version": "1.3.0",
+  "authors": [{ "name": "inknos" }],
+  "license": "GPL-3.0",
+  "compatibility": { "minimum": "13", "verified": "13" },
+  "esmodules": ["main.js"],
+  "url": "https://github.com/inknos/foundryvtt-red-x-dead",
+  "manifest": "https://github.com/inknos/foundryvtt-red-x-dead/releases/latest/download/module.json",
+  "download": "https://github.com/inknos/foundryvtt-red-x-dead/releases/latest/download/red-x-dead.zip"
+}
