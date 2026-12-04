@@ -9,6 +9,18 @@ Hooks.once("setup", () => {
     const cond = globalThis.pf1?.registry?.conditions?.get?.("dead");
     if (cond) { cond.texture = IMG; if ("img" in cond) cond.img = IMG; }
   } catch (e) { console.warn("red-x-dead | could not patch PF1 condition", e); }
+
+  // Skip the small status icon for Dead: the full-size X below replaces it
+  const cls = CONFIG.Token.objectClass;
+  const orig = cls?.prototype?._drawEffect;
+  if (orig) {
+    cls.prototype._drawEffect = async function (src, ...args) {
+      if (src === IMG) return;
+      return orig.call(this, src, ...args);
+    };
+  } else {
+    console.warn("red-x-dead | Token#_drawEffect not found; small icon will still show");
+  }
 });
 
 // Don't let Foundry draw its own (smaller) centred overlay; we draw a full-size one below
